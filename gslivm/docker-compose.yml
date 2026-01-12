@@ -1,0 +1,24 @@
+# Docker Compose Version v5.0.0
+services:
+  gs-livm:
+    container_name: gs-livm
+    build:
+      context: ./
+      dockerfile: ./Dockerfile
+      args:
+        BUILD_GS: ON
+        USE_LIVOX: OFF
+    image: gs-livm:latest
+    network_mode: "host"
+    gpus: all
+    working_dir: /workspace/catkin_ws
+    environment:
+      - QT_X11_NO_MITSHM=1
+      - DISPLAY=unix${DISPLAY}
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+    volumes:
+      - ./output:/workspace/catkin_ws/output:rw
+      - ./data:/workspace/catkin_ws/data:rw
+      - ./launch:/workspace/catkin_ws/src/GS-LIVM/launch:rw
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
